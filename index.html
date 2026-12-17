@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StrideLab · Fitness Tracker Calculus Lab</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263a54;--text:#edf4ff;--muted:#9fb1c9;--cyan:#53d8e8;--blue:#79a9ff;--green:#79e0b2;--orange:#ffbd69;--red:#ff7c89}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#183454 0%,#08111f 48%);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,Arial}
+main{max-width:1240px;margin:auto;padding:24px 20px 60px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:7px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+.sub{color:var(--muted);max-width:720px}.pill{border:1px solid #31516d;border-radius:99px;padding:8px 12px;color:var(--green);font-size:12px;font-weight:700}
+.panel{background:linear-gradient(145deg,rgba(20,36,58,.97),rgba(13,26,43,.97));border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 12px 34px #0003}
+.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:14px;margin-top:22px}
+.runway{min-height:205px;position:relative;overflow:hidden;background:linear-gradient(180deg,#132a42,#0d1b2c);border-radius:13px;border:1px solid #29435f;padding:16px}
+.runway:before{content:"";position:absolute;left:0;right:0;bottom:42px;height:2px;background:#53708a}
+.trackline{position:absolute;left:0;right:0;bottom:27px;border-top:2px dashed #3b5772}
+.runner{position:absolute;bottom:40px;left:8%;font-size:35px;transform:translateX(-50%);transition:left .1s linear;filter:drop-shadow(0 0 14px #53d8e8aa)}
+.marker{position:absolute;bottom:14px;font-size:10px;color:#9fb1c9}.meters{display:flex;justify-content:space-between;color:#9fb1c9;font-size:11px;margin-top:8px}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{background:#0c1929;border:1px solid #243a53;border-radius:12px;padding:13px}.metric span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.metric strong{display:block;font-size:25px;margin-top:5px;font-variant-numeric:tabular-nums}.unit{font-size:12px;color:var(--muted);font-weight:500}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.control label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:12px;color:#d8e6f8}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--cyan);margin:13px 0 4px}select,button{font:inherit}select{width:100%;background:#0a1727;color:var(--text);border:1px solid #38516c;border-radius:9px;padding:10px;margin-top:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button{border:1px solid #3b5877;background:#18314b;color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}button.primary{background:var(--cyan);color:#06202b;border-color:var(--cyan)}button:hover{filter:brightness(1.12)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.chart canvas{width:100%;height:190px;display:block}.chart .hint{font-size:11px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:9px 7px;border-bottom:1px solid #293d55;text-align:left}th{color:var(--muted);font-weight:700}td{font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.tabs button{font-size:12px;padding:8px 11px}.tabs button.active{background:#d5f8ff;color:#082334;border-color:#d5f8ff}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#091725;border:1px solid #29415a;border-radius:10px;padding:12px;color:#a9edfa;overflow-wrap:anywhere;margin:8px 0}
+.lesson{color:#c8d7e9}.lesson b{color:#fff}.note{color:var(--muted);font-size:12px}.badge{display:inline-block;border:1px solid #34516c;border-radius:7px;padding:3px 7px;color:var(--cyan);font-size:10px;font-weight:800;text-transform:uppercase}
+.footer{text-align:center;color:#7f93ad;font-size:11px;margin:20px 0}
+@media(max-width:850px){.hero,.two{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@media(max-width:480px){main{padding:16px 12px}.controls{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}.metric strong{font-size:21px}}
+body.present main{max-width:1450px}
+body.present .panel{box-shadow:0 0 0 1px #53d8e833,0 18px 45px #0005}
+body.present h1{font-size:clamp(38px,6vw,60px)}
+body.present .lesson{font-size:17px}
+body.present .chart canvas{height:230px}
+body.present .note{font-size:13px}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">AP Calculus · Motion & Numerical Derivatives</div><h1>StrideLab</h1><div class="sub">How accurately can a fitness tracker estimate your walking speed? Explore the math behind position measurements, sampling intervals, and numerical derivatives.</div></div><div class="pill" id="status">● READY · SIMULATED WALK</div></header>
+<section class="hero">
+ <div class="panel"><div class="top"><div><h2>Walking track</h2><div class="note">A simulated walk along a straight path · 0–10 seconds</div></div><span class="badge">Live model</span></div>
+  <div class="runway"><div class="runner" id="runner">🚶</div><div class="trackline"></div><div class="marker" style="left:5%">0 m</div><div class="marker" style="left:48%">≈ 50 m</div><div class="marker" style="right:4%">≈ 100 m</div><div class="meters"><span>START</span><span id="walktime">t = 0.00 s</span><span>FINISH</span></div></div>
+  <div class="actions"><button class="primary" id="play">▶ Start walk</button><button id="step">Step +0.5 s</button><button id="reset">↺ Reset</button><button id="present">Present to class</button></div>
+ </div>
+ <div class="panel"><h2>Tracker dashboard</h2><div class="readouts">
+  <div class="metric"><span>Position</span><strong id="pos">0.000 <i class="unit">m</i></strong></div>
+  <div class="metric"><span>Actual speed</span><strong id="actual">1.200 <i class="unit">m/s</i></strong></div>
+  <div class="metric"><span>Estimated speed</span><strong id="estimate">1.200 <i class="unit">m/s</i></strong></div>
+  <div class="metric"><span>Absolute error</span><strong id="error">0.000 <i class="unit">m/s</i></strong></div>
+ </div><p class="note" id="methodread">Central difference · clean position readings</p></div>
+</section>
+<section class="panel controls">
+ <div class="control"><label for="time">Target time <output id="timeout">5.0 s</output></label><input id="time" type="range" min="1" max="9" step=".5" value="5"></div>
+ <div class="control"><label for="interval">Sampling interval <output id="intervalout">1.0 s</output></label><input id="interval" type="range" min=".1" max="2" step=".1" value="1"></div>
+ <div class="control"><label for="noise">Position error <output id="noiseout">0.00 m</output></label><input id="noise" type="range" min="0" max=".2" step=".01" value="0"></div>
+ <div class="control"><label for="method">Numerical derivative</label><select id="method"><option value="central">Central difference</option><option value="forward">Forward difference</option><option value="backward">Backward difference</option></select></div>
+</section>
+<section class="grid3">
+ <div class="panel chart"><h3>Position · x(t)</h3><canvas id="positionChart" width="500" height="210"></canvas><div class="hint">meters vs. seconds</div></div>
+ <div class="panel chart"><h3>Velocity · v(t)</h3><canvas id="velocityChart" width="500" height="210"></canvas><div class="hint">meters per second vs. seconds</div></div>
+ <div class="panel chart"><h3>Acceleration · a(t)</h3><canvas id="accelChart" width="500" height="210"></canvas><div class="hint">meters per second squared vs. seconds</div></div>
+</section>
+<section class="two">
+ <div class="panel"><div class="top"><h2>Live sensor table</h2><span class="badge">Hypothetical data</span></div><div class="scroll"><table><thead><tr><th>Time (s)</th><th>True position (m)</th><th>Measured position (m)</th><th>Actual speed (m/s)</th></tr></thead><tbody id="sensorrows"></tbody></table></div><p class="note">Position error is a controlled hypothetical offset, not data from a real wearable.</p></div>
+ <div class="panel"><h2>Motion model</h2><div class="formula">x(t) = 1.2t + 0.10t² + 0.005t³</div><div class="formula">v(t) = x′(t) = 1.2 + 0.20t + 0.015t²</div><div class="formula">a(t) = v′(t) = 0.20 + 0.03t</div><p class="lesson">The model represents a person walking in a straight line while gradually speeding up. Position is measured in meters and time in seconds.</p><p class="note">Model domain: 0 ≤ t ≤ 10 seconds. All values are simulated.</p></div>
+</section>
+<section class="panel" style="margin-top:14px"><div class="top"><h2>Calculus lab</h2><span class="badge">Learn · calculate · compare</span></div>
+ <div class="tabs"><button class="active" data-tab="methods">Derivative methods</button><button data-tab="worked">Worked example</button><button data-tab="extension">Beyond AP Calculus AB</button><button data-tab="runs">Six-run investigation</button></div>
+ <div id="lessoncontent"></div>
+</section>
+<div class="footer">STRIDELAB · AP CALCULUS INVESTIGATION · SIMULATED DATA ONLY</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const x=t=>1.2*t+.10*t*t+.005*t*t*t;
+const v=t=>1.2+.20*t+.015*t*t;
+const a=t=>.20+.03*t;
+const noiseShape=t=>.65*Math.sin(2.3*t)+.35*Math.sin(4.1*t);
+function measured(t,n){return x(t)+n*noiseShape(t)}
+function calc(t,h,n,m){
+ let p,q,d;
+ if(m==="central"){p=t+h;q=t-h;d=2*h}
+ else if(m==="forward"){p=t+h;q=t;d=h}
+ else{p=t;q=t-h;d=h}
+ return (measured(p,n)-measured(q,n))/d;
+}
+let now=0,playing=false,timer=null,tab="methods";
+function fmt(z,n=3){return Number(z).toFixed(n)}
+function drawLine(id,fn,maxY,highlightT){
+ const c=$(id),ctx=c.getContext("2d"),W=c.width,H=c.height,L=42,R=12,T=12,B=30;
+ ctx.clearRect(0,0,W,H);ctx.font="11px Arial";ctx.strokeStyle="#30465f";ctx.fillStyle="#9fb1c9";
+ for(let j=0;j<=4;j++){let y=T+(H-T-B)*j/4;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();ctx.fillText(fmt(maxY*(1-j/4),1),3,y+4)}
+ ctx.strokeStyle="#53d8e8";ctx.lineWidth=2.5;ctx.beginPath();
+ for(let i=0;i<=200;i++){let t=i/20,y=fn(t),px=L+(W-L-R)*t/10,py=H-B-(H-T-B)*y/maxY;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.stroke();
+ let px=L+(W-L-R)*highlightT/10,py=H-B-(H-T-B)*fn(highlightT)/maxY;
+ ctx.fillStyle="#ffbd69";ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#9fb1c9";ctx.fillText("0",L-3,H-9);ctx.fillText("10 s",W-39,H-9);
+}
+function drawAll(t){drawLine("positionChart",x,16,t);drawLine("velocityChart",v,5,t);drawLine("accelChart",a,.6,t)}
+function sensorTable(t,h,n){
+ let arr=[];for(let k=-2;k<=2;k++){let z=t+k*h;if(z>=0&&z<=10)arr.push(z)}
+ if(!arr.some(z=>Math.abs(z-t)<1e-8))arr.push(t);arr.sort((p,q)=>p-q);
+ $("sensorrows").innerHTML=arr.map(z=>`<tr><td>${fmt(z,2)}</td><td>${fmt(x(z),3)}</td><td>${fmt(measured(z,n),3)}</td><td>${fmt(v(z),3)}</td></tr>`).join("");
+}
+function update(){
+ const t=+$("time").value,h=+$("interval").value,n=+$("noise").value,m=$("method").value;
+ $("timeout").textContent=fmt(t,1)+" s";$("intervalout").textContent=fmt(h,1)+" s";$("noiseout").textContent=fmt(n,2)+" m";
+ const actual=v(t),est=calc(t,h,n,m),err=Math.abs(est-actual);
+ $("pos").innerHTML=fmt(x(t),3)+' <i class="unit">m</i>';
+ $("actual").innerHTML=fmt(actual,3)+' <i class="unit">m/s</i>';
+ $("estimate").innerHTML=fmt(est,3)+' <i class="unit">m/s</i>';
+ $("error").innerHTML=fmt(err,4)+' <i class="unit">m/s</i>';
+ $("methodread").textContent=({central:"Central difference",forward:"Forward difference",backward:"Backward difference"}[m])+" · "+(n===0?"clean position readings":"position noise enabled");
+ $("walktime").textContent="t = "+fmt(now,2)+" s";
+ $("runner").style.left=(8+84*now/10)+"%";
+ drawAll(t);sensorTable(t,h,n);
+}
+const lesson={
+ methods:`<h3>Choose a numerical derivative</h3><p class="lesson">A derivative estimates the instantaneous rate of change of position. A tracker only has sampled positions, so we approximate the derivative using nearby readings.</p><div class="formula">Forward: [x(t+h) − x(t)] / h</div><div class="formula">Backward: [x(t) − x(t−h)] / h</div><div class="formula">Central: [x(t+h) − x(t−h)] / (2h)</div><p class="lesson"><b>Try it:</b> change the method and observe how the estimated speed and error respond. Central difference uses points on both sides of the target time.</p>`,
+ worked:`<h3>Worked example at t = 5 seconds</h3><p class="lesson">For h = 1, first calculate the two positions:</p><div class="formula">x(6) = 1.2(6) + 0.10(6²) + 0.005(6³) = 11.88 m</div><div class="formula">x(4) = 1.2(4) + 0.10(4²) + 0.005(4³) = 6.72 m</div><div class="formula">v(5) ≈ [11.88 − 6.72] / 2 = 2.58 m/s</div><p class="lesson">Exact speed: 2.575 m/s. Absolute error: |2.580 − 2.575| = <b>0.005 m/s</b>. Relative percentage error ≈ <b>0.194%</b>.</p>`,
+ extension:`<h3>Beyond AP Calculus AB: truncation error vs. measurement noise</h3><p class="lesson">For this cubic position model, the clean central-difference result is:</p><div class="formula">Central estimate = v(t) + 0.005h²</div><p class="lesson">So reducing h reduces the approximation error for clean data. But if measured position is x(t) + ε(t), then the central-difference noise contribution is:</p><div class="formula">[ε(t+h) − ε(t−h)] / (2h)</div><p class="lesson">Because the noise difference is divided by h, smaller intervals can amplify measurement noise. This creates a tradeoff: small intervals reduce truncation error but may make noisy estimates less stable.</p>`,
+ runs:`<h3>Six-run comparison</h3><p class="lesson">Reference speed at t = 5 s is 2.575 m/s. Pair A changes interval; Pair B changes position error; Pair C compares one-sided methods.</p><div class="scroll"><table><thead><tr><th>Run</th><th>Method</th><th>Interval</th><th>Noise setup</th><th>Estimate</th><th>Absolute error</th></tr></thead><tbody>
+ <tr><td>A1</td><td>Central</td><td>0.50 s</td><td>None</td><td>2.57625</td><td>0.00125</td></tr>
+ <tr><td>A2</td><td>Central</td><td>1.00 s</td><td>None</td><td>2.58000</td><td>0.00500</td></tr>
+ <tr><td>B1</td><td>Central</td><td>1.00 s</td><td>Low</td><td>2.60500</td><td>0.03000</td></tr>
+ <tr><td>B2</td><td>Central</td><td>1.00 s</td><td>High</td><td>2.68000</td><td>0.10500</td></tr>
+ <tr><td>C1</td><td>Forward</td><td>1.00 s</td><td>None</td><td>2.75500</td><td>0.18000</td></tr>
+ <tr><td>C2</td><td>Backward</td><td>1.00 s</td><td>None</td><td>2.40500</td><td>0.17000</td></tr>
+ </tbody></table></div><p class="note">B1 and B2 use fixed endpoint errors described in the written investigation. The live noise slider uses a deterministic illustrative noise curve.</p>`
+};
+function setTab(name){tab=name;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));$("lessoncontent").innerHTML=lesson[name]}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+["time","interval","noise","method"].forEach(id=>$(id).addEventListener("input",update));
+$("time").addEventListener("input",()=>{now=+$("time").value;});
+function stop(){playing=false;clearInterval(timer);$("play").textContent="▶ Start walk";$("status").textContent="● PAUSED · SIMULATED WALK"}
+$("play").addEventListener("click",()=>{if(playing){stop();return}playing=true;$("play").textContent="Ⅱ Pause";$("status").textContent="● WALK IN PROGRESS";timer=setInterval(()=>{now+=.1;if(now>10){now=0} $("walktime").textContent="t = "+fmt(now,2)+" s";$("runner").style.left=(8+84*now/10)+"%";$("time").value=Math.max(1,Math.min(9,Math.round(now*2)/2));update()},100)});
+$("step").addEventListener("click",()=>{stop();now=Math.min(10,now+.5);$("time").value=Math.max(1,Math.min(9,now));update();$("walktime").textContent="t = "+fmt(now,2)+" s";$("runner").style.left=(8+84*now/10)+"%"});
+$("reset").addEventListener("click",()=>{stop();now=0;$("time").value=5;$("interval").value=1;$("noise").value=0;$("method").value="central";update();$("walktime").textContent="t = 0.00 s";$("runner").style.left="8%"});
+$("present").addEventListener("click",()=>{const on=document.body.classList.toggle("present");document.querySelector("main").scrollIntoView({behavior:"smooth"});$("present").textContent=on?"Exit presentation view":"Present to class";$("status").textContent=on?"● PRESENTATION VIEW · USE TABS TO TEACH":"● READY · SIMULATED WALK"});
+setTab("methods");update();
+</script></body></html>
